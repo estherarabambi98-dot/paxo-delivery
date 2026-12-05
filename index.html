@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#168447">
+  <meta name="description" content="PAXO Courier & Logistics — We Pick. We Move. We Deliver.">
+  <title>PAXO Courier & Logistics</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="PAXO home"><span class="brand-mark">P</span><span><b>PAXO</b><small>COURIER & LOGISTICS</small></span></a>
+    <button id="installBtn" class="button button-light hidden" type="button">Install app</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">ACROSS OGUN STATE · ANDROID PWA</p>
+        <h1>We Pick. We Move.<br><span>We Deliver.</span></h1>
+        <p>Your parcel, our priority. Book a delivery and check your estimated fee.</p>
+        <a class="button button-white" href="#booking">Book a delivery</a>
+      </div>
+      <div class="hero-icon" aria-hidden="true">📦</div>
+    </section>
+
+    <nav class="tabs" aria-label="App sections">
+      <button class="tab active" data-view="booking">Book</button>
+      <button class="tab" data-view="tracking">Track</button>
+      <button class="tab" data-view="calculator">Calculator</button>
+      <button class="tab" data-view="enibot">ENIBOT</button>
+      <button class="tab" data-view="staff">Staff demo</button>
+    </nav>
+
+    <section id="booking" class="panel view active">
+      <div class="section-heading"><div><p class="eyebrow">CUSTOMER</p><h2>Book a parcel</h2></div><span class="pill">Demo version</span></div>
+      <form id="bookingForm">
+        <div class="field-grid">
+          <label>Customer name<input name="customer" autocomplete="name" required placeholder="Your name"></label>
+          <label>Phone number<input name="phone" type="tel" autocomplete="tel" required placeholder="080…"></label>
+          <label>Pickup location<input name="pickup" required placeholder="e.g. Arigbajo"></label>
+          <label>Destination<input name="destination" required placeholder="e.g. Ifo Market"></label>
+          <label>Route distance (km)<input name="distance" type="number" min="0.1" step="0.1" required value="19"></label>
+          <label>Package weight (kg)<input name="weight" type="number" min="0" step="0.1" required value="2"></label>
+        </div>
+        <label>Package size
+          <select name="size"><option>Small</option><option selected>Medium</option><option>Large</option></select>
+        </label>
+        <label>Parcel description<textarea name="description" rows="2" placeholder="What are you sending?"></textarea></label>
+        <div class="estimate">
+          <div><small>Estimated delivery fee</small><strong id="bookingEstimate">₦228</strong></div>
+          <small>₦12/km + ₦200 only when weight is over 20 kg.</small>
+        </div>
+        <button class="button button-primary" type="submit">Create demo booking</button>
+      </form>
+      <div id="bookingResult" class="notice hidden" role="status"></div>
+      <p class="fine-print">Do not enter sensitive personal information. This demo stores bookings only on this device and does not send them to PAXO staff.</p>
+    </section>
+
+    <section id="tracking" class="panel view">
+      <div class="section-heading"><div><p class="eyebrow">PARCEL UPDATES</p><h2>Track a parcel</h2></div></div>
+      <form id="trackForm" class="inline-form"><label class="grow">Tracking number<input id="trackingInput" value="PAXO-2001" required></label><button class="button button-primary" type="submit">Track</button></form>
+      <div id="trackingResult" class="tracking-card">
+        <div class="tracking-top"><div><small>TRACKING NUMBER</small><h3 id="trackingId">PAXO-2001</h3></div><span class="pill pill-green" id="trackingStatus">Approved</span></div>
+        <div class="route-line"><span>📦</span><div><b id="trackingRoute">Arigbajo → Ifo Market</b><small id="trackingDistance">19 km estimated route</small></div></div>
+        <ol class="steps" id="trackingSteps">
+          <li class="done">Booking received</li><li class="current">Approved by PAXO admin</li><li>Parcel collected</li><li>On the way</li><li>Delivered</li>
+        </ol>
+        <p class="fine-print">Demo tracking only. This does not show a rider's live GPS position.</p>
+      </div>
+    </section>
+
+    <section id="calculator" class="panel view">
+      <div class="section-heading"><div><p class="eyebrow">TRANSPARENT PRICING</p><h2>Delivery calculator</h2></div></div>
+      <div class="field-grid">
+        <label>Distance (km)<input id="calcDistance" type="number" min="0" step="0.1" value="19"></label>
+        <label>Weight (kg)<input id="calcWeight" type="number" min="0" step="0.1" value="15"></label>
+      </div>
+      <div class="estimate large-estimate"><div><small>Estimated total</small><strong id="calcTotal">₦228</strong></div><div class="breakdown"><span>Distance charge <b id="distanceCharge">₦228</b></span><span>Weight surcharge <b id="weightCharge">₦0</b></span></div></div>
+      <p class="fine-print">Formula: distance × ₦12, plus ₦200 if the package weighs more than 20 kg. Final quotes may depend on route verification and safe vehicle capacity.</p>
+    </section>
+
+    <section id="enibot" class="panel view">
+      <div class="section-heading"><div><p class="eyebrow">PAXO ASSISTANT</p><h2>Ask ENIBOT</h2></div><span class="pill pill-green">Help desk demo</span></div>
+      <div class="bot-welcome"><span class="bot-avatar">🤖</span><div><b>Hello! I'm ENIBOT.</b><p>Ask me about PAXO prices, bookings, tracking or support.</p></div></div>
+      <div class="quick-questions">
+        <button class="chip" data-question="How much is 25 km?">Price for 25 km?</button>
+        <button class="chip" data-question="What if my parcel is 25 kg?">25 kg parcel?</button>
+        <button class="chip" data-question="How do I track my parcel?">How do I track?</button>
+        <button class="chip" data-question="Where does PAXO operate?">Coverage area?</button>
+      </div>
+      <form id="botForm" class="inline-form"><label class="grow">Your question<input id="botQuestion" placeholder="Type a question…" required></label><button class="button button-primary" type="submit">Ask</button></form>
+      <div id="botAnswer" class="bot-answer" aria-live="polite">ENIBOT: I can answer common PAXO questions in this demo.</div>
+    </section>
+
+    <section id="staff" class="panel view">
+      <div class="section-heading"><div><p class="eyebrow">INTERNAL PREVIEW</p><h2>Admin & rider demo</h2></div><span class="pill">Sample data</span></div>
+      <div class="warning"><b>Demo controls only.</b> This is not a secure staff portal. Do not use it to manage real customer deliveries.</div>
+      <div class="staff-switch"><button class="chip active" data-staff="admin">Admin view</button><button class="chip" data-staff="rider">Rider view</button></div>
+      <div id="staffList"></div>
+    </section>
+
+    <section class="help-panel">
+      <div><p class="eyebrow">NEED ASSISTANCE?</p><h2>Call PAXO for help</h2><p>Contact the support number supplied for this prototype.</p></div>
+      <a class="button button-primary" href="tel:08101823020">☎ 08101823020</a>
+    </section>
+  </main>
+
+  <footer><b>PAXO</b> · We Pick. We Move. We Deliver.<br><small>Prototype only · Not yet connected to live dispatch, GPS, payments or a server.</small></footer>
+  <script src="app.js"></script>
+</body>
+</html>
